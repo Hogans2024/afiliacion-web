@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Afiliación</title>
+  <meta name="description" content="Sistema de registro de afiliados. Acceso exclusivo para personal administrativo autorizado." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Estilos del proyecto -->
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SECCIÓN 1: LOGIN
+       Visible por defecto. Se oculta cuando el usuario se autentica.
+  ============================================================ -->
+  <section id="seccion-login">
+    <div class="login-card">
+
+      <!-- Ícono / logo del sistema -->
+      <div class="login-icono" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1a73e8"/>
+          <path d="M32 14C24.268 14 18 20.268 18 28c0 5.418 3.008 10.14 7.438 12.636L22 50h20l-3.438-9.364C42.992 38.14 46 33.418 46 28c0-7.732-6.268-14-14-14z" fill="white" opacity="0.15"/>
+          <path d="M32 18a10 10 0 100 20 10 10 0 000-20z" fill="white"/>
+          <path d="M20 50c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1>Formulario de Afiliación</h1>
+      <p class="login-subtitulo">Acceso exclusivo para personal administrativo autorizado.<br/>Iniciá sesión con tu cuenta de Google institucional.</p>
+
+      <!-- Google Identity Services renderiza el botón aquí automáticamente -->
+      <div id="g_id_signin" class="login-boton-google"></div>
+
+      <p class="login-nota">Solo las cuentas habilitadas por el administrador pueden acceder a este sistema.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECCIÓN 2: FORMULARIO
+       Oculta por defecto. Se muestra cuando el usuario se autentica.
+  ============================================================ -->
+  <section id="seccion-formulario" style="display:none;">
+
+    <!-- Barra superior de usuario autenticado -->
+    <header class="barra-usuario" role="banner">
+      <div class="barra-info">
+        <span class="barra-titulo">Sistema de Afiliación</span>
+        <span class="barra-sesion">
+          <span class="barra-label">Sesión activa:</span>
+          <strong id="nombre-usuario"></strong>
+          &mdash;
+          <span id="correo-usuario" class="barra-correo"></span>
+        </span>
+      </div>
+      <button id="btn-logout" type="button" class="btn-logout" title="Cerrar sesión">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Cerrar sesión
+      </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenedor-formulario" role="main">
+
+      <div class="form-encabezado">
+        <h1>Registro de Nuevo Afiliado</h1>
+        <p class="form-subtitulo">Completá todos los campos marcados con <span class="asterisco">*</span>. La fecha de registro la genera el sistema automáticamente al enviar.</p>
+      </div>
+
+      <form id="form-afiliacion" novalidate>
+
+        <!-- ── BLOQUE 1: Datos Personales ─────────────────────── -->
+        <fieldset class="bloque-form">
+          <legend>
+            <span class="legend-numero">1</span>
+            Datos Personales
+          </legend>
+
+          <div class="grid-form">
+
+            <div class="campo">
+              <label for="nombres">Nombres <span class="asterisco">*</span></label>
+              <input type="text" id="nombres" name="nombres" required
+                     placeholder="Ej. Juan Carlos" autocomplete="given-name" />
+            </div>
+
+            <div class="campo">
+              <label for="apellidos">Apellidos <span class="asterisco">*</span></label>
+              <input type="text" id="apellidos" name="apellidos" required
+                     placeholder="Ej. Pérez García" autocomplete="family-name" />
+            </div>
+
+            <div class="campo">
+              <label for="ci">Cédula de Identidad (CI) <span class="asterisco">*</span></label>
+              <input type="text" id="ci" name="ci" required
+                     placeholder="Ej. 12345678" />
+            </div>
+
+            <div class="campo">
+              <label for="fechaNacimiento">Fecha de Nacimiento <span class="asterisco">*</span></label>
+              <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+            </div>
+
+            <div class="campo">
+              <label for="sexo">Sexo <span class="asterisco">*</span></label>
+              <select id="sexo" name="sexo" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="estadoCivil">Estado Civil <span class="asterisco">*</span></label>
+              <select id="estadoCivil" name="estadoCivil" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Soltero/a">Soltero/a</option>
+                <option value="Casado/a">Casado/a</option>
+                <option value="Divorciado/a">Divorciado/a</option>
+                <option value="Viudo/a">Viudo/a</option>
+                <option value="Unión Libre">Unión Libre</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="profesion">Profesión / Ocupación <span class="asterisco">*</span></label>
+              <input type="text" id="profesion" name="profesion" required
+                     placeholder="Ej. Ingeniero Civil" />
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono <span class="asterisco">*</span></label>
+              <input type="tel" id="telefono" name="telefono" required
+                     placeholder="Ej. 70012345" autocomplete="tel" />
+            </div>
+
+            <div class="campo campo-ancho">
+              <label for="correo">Correo Electrónico <span class="asterisco">*</span></label>
+              <input type="email" id="correo" name="correo" required
+                     placeholder="Ej. juan.perez@ejemplo.com" autocomplete="email" />
+            </div>
+
+          </div>
+        </fieldset>
+
+
+        <!-- ── BLOQUE 2: Datos de Afiliación ──────────────────── -->
+        <fieldset class="bloque-form">
+          <legend>
+            <span class="legend-numero">2</span>
+            Datos de Afiliación
+          </legend>
+
+          <div class="grid-form">
+
+            <div class="campo">
+              <label for="fechaAfiliacion">Fecha de Afiliación <span class="asterisco">*</span></label>
+              <input type="date" id="fechaAfiliacion" name="fechaAfiliacion" required />
+            </div>
+
+            <div class="campo">
+              <label for="numeroAfiliado">Número de Afiliado <span class="asterisco">*</span></label>
+              <input type="text" id="numeroAfiliado" name="numeroAfiliado" required
+                     placeholder="Ej. AF-001" />
+            </div>
+
+            <div class="campo">
+              <label for="estadoAfiliacion">Estado de Afiliación <span class="asterisco">*</span></label>
+              <select id="estadoAfiliacion" name="estadoAfiliacion" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+                <option value="Suspendido">Suspendido</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="tipoAfiliado">Tipo de Afiliado <span class="asterisco">*</span></label>
+              <input type="text" id="tipoAfiliado" name="tipoAfiliado" required
+                     placeholder="Ej. Titular, Dependiente" />
+            </div>
+
+            <div class="campo">
+              <label for="montoPagado">Monto Pagado (Bs.) <span class="asterisco">*</span></label>
+              <input type="number" id="montoPagado" name="montoPagado" required
+                     placeholder="Ej. 100" min="0" step="0.01" />
+            </div>
+
+            <div class="campo">
+              <label for="numeroRecibo">Número de Recibo <span class="asterisco">*</span></label>
+              <input type="text" id="numeroRecibo" name="numeroRecibo" required
+                     placeholder="Ej. REC-2024-001" />
+            </div>
+
+            <div class="campo campo-ancho">
+              <label for="observaciones">Observaciones</label>
+              <textarea id="observaciones" name="observaciones" rows="3"
+                        placeholder="Ninguna"></textarea>
+              <span class="campo-ayuda">Si no hay observaciones, dejá el texto "Ninguna".</span>
+            </div>
+
+          </div>
+        </fieldset>
+
+
+        <!-- ── BLOQUE 3: Dirección y Vivienda ─────────────────── -->
+        <fieldset class="bloque-form">
+          <legend>
+            <span class="legend-numero">3</span>
+            Dirección y Vivienda
+          </legend>
+
+          <div class="grid-form">
+
+            <div class="campo campo-ancho">
+              <label for="direccion">Dirección <span class="asterisco">*</span></label>
+              <input type="text" id="direccion" name="direccion" required
+                     placeholder="Ej. Av. Heroínas N° 456, entre calles..." autocomplete="street-address" />
+            </div>
+
+            <div class="campo">
+              <label for="numeroCasa">Número de Casa <span class="asterisco">*</span></label>
+              <input type="text" id="numeroCasa" name="numeroCasa" required
+                     placeholder="Ej. 14-A" />
+            </div>
+
+            <div class="campo">
+              <label for="manzano">Manzano <span class="asterisco">*</span></label>
+              <input type="text" id="manzano" name="manzano" required
+                     placeholder="Ej. B-3" />
+            </div>
+
+            <div class="campo">
+              <label for="zona">Zona <span class="asterisco">*</span></label>
+              <input type="text" id="zona" name="zona" required
+                     placeholder="Ej. Zona Norte" />
+            </div>
+
+            <div class="campo campo-ancho">
+              <label for="referencia">Referencia <span class="asterisco">*</span></label>
+              <input type="text" id="referencia" name="referencia" required
+                     placeholder="Ej. Frente al parque central, cerca de la farmacia..." />
+            </div>
+
+            <div class="campo">
+              <label for="tiempoResidencia">Tiempo de Residencia <span class="asterisco">*</span></label>
+              <input type="text" id="tiempoResidencia" name="tiempoResidencia" required
+                     placeholder="Ej. 5 años, 8 meses" />
+            </div>
+
+          </div>
+        </fieldset>
+
+
+        <!-- ── BLOQUE 4: Participación Comunitaria ────────────── -->
+        <fieldset class="bloque-form">
+          <legend>
+            <span class="legend-numero">4</span>
+            Participación Comunitaria
+          </legend>
+
+          <div class="grid-form">
+
+            <div class="campo">
+              <label for="participaReuniones">Participa en Reuniones <span class="asterisco">*</span></label>
+              <select id="participaReuniones" name="participaReuniones" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="deseaComisiones">Desea formar parte de Comisiones <span class="asterisco">*</span></label>
+              <select id="deseaComisiones" name="deseaComisiones" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="interesSeguridad">Interés en Comisión de Seguridad <span class="asterisco">*</span></label>
+              <select id="interesSeguridad" name="interesSeguridad" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="Sí">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+
+          </div>
+        </fieldset>
+
+
+        <!-- ── BOTÓN ENVIAR Y MENSAJE ─────────────────────────── -->
+        <div class="form-footer">
+          <button type="submit" id="btn-enviar" class="btn-enviar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Enviar Registro
+          </button>
+
+          <!-- Contenedor de mensajes de éxito o error — JS lo llena dinámicamente -->
+          <div id="mensaje-resultado" role="alert" aria-live="polite"></div>
+        </div>
+
+      </form>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>Sistema de Afiliación &mdash; Uso exclusivo del personal administrativo.</p>
+    </footer>
+
+  </section>
+
+
+  <!-- ============================================================
+       SCRIPTS — Orden crítico: Google GSI → config → auth → formulario
+  ============================================================ -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/formulario.js"></script>
+
+</body>
+</html>
